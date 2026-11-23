@@ -99,21 +99,20 @@ A cserélendő helyeket az oldalon **szaggatottan aláhúzott, sárgaréz szín�
 |---|---|
 | Két hangulatkép letöltése a repóba (lásd fent) | `index.html` `<img>` blokkok |
 | A coach neve (csak ha szeretné) | `index.html` — `.prose` első bekezdése |
-| Végleges logó | `index.html` — `.hero__logo`; most ideiglenes jel |
 | Szakmai háttér | `index.html` — `.credentials` |
 | **Vélemények** | `index.html` — `#velemenyek`; jelenleg mintaszöveg |
 | E-mail, telefon, Facebook URL | `index.html`, jogi oldalak |
 | Cal.com esemény útvonala | `index.html` — `#calEmbed` `data-cal-link` attribútuma (lásd lent) |
 | Adatvédelmi és impresszum szövegek | `adatvedelem.html`, `impresszum.html` |
-| OG-kép | `index.html` `<head>` — most Unsplash-linkre mutat |
+| OG-kép URL-je | `index.html` `<head>` — most a vercel.app címre mutat, élesítéskor a saját domainre |
 | `noindex` meta törlése | mindhárom HTML `<head>` |
 
 > **A véleményeket kötelező valódira cserélni.** Kitalált ügyfélvéleményt
 > közzétenni fogyasztóvédelmi jogszabályba ütközik. A szekcióban erre
 > figyelmeztető szöveg is van — azt is töröld, amikor bekerülnek a valódiak.
 
-> Az asset-hivatkozásokon `?v=6` verziószám van. **Minden CSS/JS módosítás után
-> növeld meg** (`?v=7`), különben a visszatérő látogató egy órán át a régi
+> Az asset-hivatkozásokon `?v=7` verziószám van. **Minden CSS/JS módosítás után
+> növeld meg** (`?v=8`), különben a visszatérő látogató egy órán át a régi
 > fájlt kapja a Vercel cache-éből.
 
 ---
@@ -207,3 +206,25 @@ Mind kikapcsol `prefers-reduced-motion` esetén, és JS nélkül is minden láts
   ahol a böngésző nem támogatja, egyszerűen elmarad.
 - GYIK: lágy nyitás (`::details-content`, Chrome 131+), máshol azonnali.
 - Mobil menü sorai egymás után úsznak be; űrlap: kiterülő aláhúzás fókuszra, chip-ek, pipa-animáció.
+
+---
+
+## Logó — „Sárkányfarok”
+
+Egyetlen mozdulattal húzott, elvékonyodó S, a felső végén sárgaréz ponttal; mellette kézzel
+rajzolt monoline versál felirat. Minden forma útvonal, nincs betűtípus-függés.
+
+| Fájl | Mire |
+|---|---|
+| `assets/img/logo/scialla-logo.svg` | fekvő logó világos háttérre (fejléc) |
+| `assets/img/logo/scialla-logo-vilagos.svg` | fekvő logó sötét háttérre (lábléc) |
+| `assets/img/logo/scialla-jel.svg` / `-vilagos.svg` | csak a jel (hero, kis felületek) |
+| `assets/img/favicon.svg` | böngészőfül; apró méretre enyhén megvastagított jel |
+| `assets/img/apple-touch-icon.png`, `icon-192.png`, `icon-512.png` | telefonos ikonok (`site.webmanifest`) |
+| `assets/img/og-image.png` | 1200×630 megosztási kép |
+| `_logo/export/facebook-profilkep.png` | 720×720 Facebook-profilkép (körre vágva is jó) |
+| `_logo/export/facebook-boritokep.png` | 1640×624 Facebook-borító, a tartalom a mobilon is látszó középen |
+
+Színek: jel `#1F2A28`, pont `#7F6440`; sötét alapon `#E8E9E5` és `#C4A574`.
+A PNG-k a `_logo/render/*.html` lapokból készülnek headless Edge-dzsel (a `_logo` nem kerül fel a deployra).
+Az irányok összevetése: `_logo/index.html`.
