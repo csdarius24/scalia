@@ -99,7 +99,6 @@ A cserélendő helyeket az oldalon **szaggatottan aláhúzott, sárgaréz szín�
 |---|---|
 | Két hangulatkép letöltése a repóba (lásd fent) | `index.html` `<img>` blokkok |
 | A coach neve (csak ha szeretné) | `index.html` — `.prose` első bekezdése |
-| Szakmai háttér | `index.html` — `.credentials` |
 | **Vélemények** | `index.html` — `#velemenyek`; jelenleg mintaszöveg |
 | E-mail, telefon, Facebook URL | `index.html`, jogi oldalak |
 | Cal.com esemény útvonala | `index.html` — `#calEmbed` `data-cal-link` attribútuma (lásd lent) |
@@ -111,8 +110,8 @@ A cserélendő helyeket az oldalon **szaggatottan aláhúzott, sárgaréz szín�
 > közzétenni fogyasztóvédelmi jogszabályba ütközik. A szekcióban erre
 > figyelmeztető szöveg is van — azt is töröld, amikor bekerülnek a valódiak.
 
-> Az asset-hivatkozásokon `?v=7` verziószám van. **Minden CSS/JS módosítás után
-> növeld meg** (`?v=8`), különben a visszatérő látogató egy órán át a régi
+> Az asset-hivatkozásokon `?v=9` verziószám van. **Minden CSS/JS módosítás után
+> növeld meg** (`?v=10`), különben a visszatérő látogató egy órán át a régi
 > fájlt kapja a Vercel cache-éből.
 
 ---
@@ -216,8 +215,9 @@ rajzolt monoline versál felirat. Minden forma útvonal, nincs betűtípus-függ
 
 | Fájl | Mire |
 |---|---|
-| `assets/img/logo/scialla-logo.svg` | fekvő logó világos háttérre (fejléc) |
-| `assets/img/logo/scialla-logo-vilagos.svg` | fekvő logó sötét háttérre (lábléc) |
+| `assets/img/logo/scialla-felirat.svg` / `-vilagos.svg` | csak a felirat: fejléc, lábléc, megosztási kép (ahol a jel máshol látszik, ne legyen két S egymás mellett) |
+| `assets/img/logo/scialla-logo.svg` | fekvő logó (jel + felirat) világos háttérre, önálló használatra |
+| `assets/img/logo/scialla-logo-vilagos.svg` | fekvő logó sötét háttérre, önálló használatra |
 | `assets/img/logo/scialla-jel.svg` / `-vilagos.svg` | csak a jel (hero, kis felületek) |
 | `assets/img/favicon.svg` | böngészőfül; apró méretre enyhén megvastagított jel |
 | `assets/img/apple-touch-icon.png`, `icon-192.png`, `icon-512.png` | telefonos ikonok (`site.webmanifest`) |
