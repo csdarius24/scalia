@@ -159,8 +159,18 @@ h3{font-size:1.25rem;line-height:1.3;font-weight:400}
   letter-spacing:.26em;text-transform:uppercase;text-decoration:none;
   color:var(--ink);white-space:nowrap;
 }
-.logotype img{display:block;height:15px;width:auto}
-.site-footer .logotype img{height:18px}
+/* Karina logójának jele + talpas, ritkított felirat (a logó betűképéhez igazítva) */
+.logotype{gap:12px}
+.logotype img{display:block;height:34px;width:auto}
+.logotype__name{
+  font-family:var(--serif);font-weight:400;font-size:1.0625rem;letter-spacing:.3em;
+  margin-right:-.3em;
+}
+.site-footer .logotype__name{font-size:1.25rem}
+.site-footer__tag{
+  margin-top:4px;font-size:.6875rem;font-weight:600;letter-spacing:.32em;text-transform:uppercase;
+  color:var(--ottone-chiaro);
+}
 .site-header__cta{flex:0 0 auto;padding:0 16px;font-size:.8125rem}
 .logotype--light{color:var(--carta-ink)}
 .site-nav{display:none}
@@ -235,6 +245,8 @@ h3{font-size:1.25rem;line-height:1.3;font-weight:400}
 html.nav-open{overflow:hidden}
 html.nav-open .mobile-cta{transform:translateY(115%)}
 @media (max-width:399px){.hide-xs{display:none}}
+/* a legkeskenyebb telefonokon a fejlécben csak a jel fér el a gombok mellett */
+@media (max-width:374px){.site-header .logotype__name{display:none}}
 
 /* --- 7. Hero ------------------------------------------------------------- */
 .hero{padding-block:clamp(48px,9vw,112px) clamp(64px,10vw,128px)}
@@ -243,7 +255,6 @@ html.nav-open .mobile-cta{transform:translateY(115%)}
   font-size:clamp(2.375rem,8.5vw,4.5rem);line-height:1.04;letter-spacing:-.02em;
   margin-bottom:24px;max-width:14ch;
 }
-.hero__logo{display:block;height:clamp(56px,7vw,72px);width:auto;margin-bottom:28px}
 .hero__motto{
   margin:-8px 0 20px;
   font-family:var(--serif);font-style:italic;font-weight:300;
@@ -251,8 +262,15 @@ html.nav-open .mobile-cta{transform:translateY(115%)}
 }
 .hero__cta{margin-top:clamp(32px,5vw,40px)}
 .hero__media img{
-  width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;
+  width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;object-position:50% 20%;
   border-radius:2px;background:var(--nebbia);
+}
+.hero__caption{margin-top:18px;display:grid;gap:4px}
+.hero__name{font-family:var(--serif);font-size:1.375rem;line-height:1.2;color:var(--ink)}
+.hero__role{font-size:.8125rem;line-height:1.5;color:var(--pietra);max-width:34em}
+.hero__note{
+  margin-top:8px;font-family:var(--serif);font-style:italic;font-weight:300;
+  font-size:1.0625rem;line-height:1.45;color:var(--ottone);max-width:30em;
 }
 .trust{
   list-style:none;padding:20px 0 0;margin-top:clamp(32px,5vw,48px);
@@ -331,8 +349,14 @@ html.nav-open .mobile-cta{transform:translateY(115%)}
 .about__head{display:grid;justify-items:start}
 .about__name{
   font-size:clamp(1.875rem,5vw,3rem);line-height:1.1;
-  letter-spacing:-.015em;margin-bottom:28px;
+  letter-spacing:-.015em;margin-bottom:12px;
 }
+.about__role{font-size:.875rem;line-height:1.55;color:var(--pietra);max-width:30em}
+.about__word{
+  margin-top:clamp(24px,3vw,32px);padding-top:18px;border-top:1px solid var(--filo);
+  font-size:.875rem;line-height:1.6;color:var(--pietra);max-width:30em;
+}
+.about__word strong{font-family:var(--serif);font-weight:400;font-size:1.0625rem;color:var(--ink)}
 .signature{
   margin-top:clamp(28px,4vw,36px);
   font-family:var(--serif);font-style:italic;font-weight:300;
@@ -771,8 +795,8 @@ html.nav-open .mobile-cta{transform:translateY(115%)}
 
 /* --- >=600px: nagyobb telefon -------------------------------------------- */
 @media (min-width:600px){
-  .logotype{font-size:.875rem;letter-spacing:.38em}
-  .logotype img{height:17px}
+  .logotype img{height:38px}
+  .logotype__name{font-size:1.1875rem}
   .site-header__cta{padding:0 20px;font-size:.875rem}
   .contact-list{grid-auto-flow:column;grid-auto-columns:max-content;gap:28px}
   .form__row--2{grid-template-columns:1fr 1fr;gap:28px}
@@ -812,10 +836,12 @@ html.nav-open .mobile-cta{transform:translateY(115%)}
   /* képsáv: panorámaformátum */
   .band__img{aspect-ratio:21/9}
 
-  /* vélemények: a vezető idézet teljes szélességben, alatta kettő egymás mellett */
-  .quotes{grid-template-columns:1fr 1fr;column-gap:56px}
-  .quote--lead{grid-column:1 / -1}
-  .quote:not(.quote--lead){border-bottom:0;padding-bottom:0}
+  /* vélemények: két valódi idézet egymás alatt, a második beljebb húzva */
+  .quote:not(.quote--lead){padding-left:clamp(0px,8vw,120px)}
+  .quote:not(.quote--lead) blockquote{max-width:58ch}
+
+  /* a portré a jobb szélig fut, a képaláírás viszont maradjon a margón belül */
+  .hero__caption{padding-right:var(--gutter)}
 
   /* GYIK: sticky cím + lista */
   .faq{grid-template-columns:minmax(0,.36fr) minmax(0,.64fr);gap:64px;align-items:start}

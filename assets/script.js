@@ -379,7 +379,7 @@
         window.location.href = buildMailto();
         if (formStatus) {
           formStatus.innerHTML = "A levelezőprogramod a kitöltött üzenettel nyílik meg — ott már csak a Küldés gombot kell megnyomnod. " +
-            'Ha nem nyílt meg, írj közvetlenül: <a href="mailto:hello@scialla.hu">hello@scialla.hu</a>';
+            'Ha nem nyílt meg, írj közvetlenül: <a href="mailto:karina@scialla.hu">karina@scialla.hu</a>';
         }
         return;
       }
@@ -399,7 +399,7 @@
           if (formStatus) {
             formStatus.classList.add("is-error");
             formStatus.innerHTML = "Most nem sikerült elküldeni. Próbáld újra, vagy írj közvetlenül: " +
-              '<a href="mailto:hello@scialla.hu">hello@scialla.hu</a>';
+              '<a href="mailto:karina@scialla.hu">karina@scialla.hu</a>';
           }
         })
         .then(function () {

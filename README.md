@@ -49,10 +49,10 @@ Kézi deployhoz: `npx vercel --prod`
 
 | # | Szekció | Layout |
 |---|---|---|
-| 01 | Hero | aszimmetrikus split, hangulatkép jobbra kifutva |
+| 01 | Hero | aszimmetrikus split, Karina fotója jobbra kifutva, alatta név és titulusok |
 | 02 | Miben segítek | hajszálvonalas sorindex |
 | 03 | Kinek szól | Nebbia sáv, sticky cím + kétszintű lista |
-| 04 | Rólam | fotó nélkül: sticky cím + szöveg és szakmai háttér |
+| 04 | Rólam | sticky név + titulusok + a „scialla” szó jelentése, mellette a bemutatkozás |
 | 05 | Hogyan dolgozunk | négylépéses idővonal |
 | 06 | Képsáv | teljes szélességű fotó, 21:9 |
 | 07 | Szemlélet | teljes szélességű sötét sáv, egy mondat |
@@ -65,28 +65,16 @@ Kézi deployhoz: `npx vercel --prod`
 
 ---
 
-## Fotók — FONTOS
-
-A demóban **Unsplash-fotók vannak beágyazva közvetlen CDN-linkkel** (nincsenek
-letöltve a repóba). Az Unsplash-licenc ezt megengedi, kereskedelmi célra is,
-külön feltüntetés nélkül.
+## Fotók
 
 | Hol | Kép |
 |---|---|
-| Hero (és OG-kép) | `photo-1728931710079-5fff6ae56b89` — teáscsésze, jegyzetfüzet |
-| Képsáv | `photo-1703914647827-5e4d2e7d5365` — tea laptop mellett (online jelleg) |
+| Hero | Karina saját fotója: `assets/img/karina-1000.jpg` és `karina-640.jpg` (srcset) |
+| Képsáv | Unsplash `photo-1703914647827-5e4d2e7d5365` — tea laptop mellett, CDN-linkkel |
 
-**A coach nem szeretne megjelenni az oldalon**, ezért portré nincs; csak arc nélküli
-hangulatképek. Élesítés előtt érdemes őket letölteni a repóba, mert külső CDN-ről
-betölteni képet éles oldalon törékeny (ha az Unsplash változtat, a kép eltűnik).
-
-A csere menete: tedd a fotókat az `assets/img/` mappába, és írd át az `index.html`
-két `<img>` blokkját (hero, képsáv).
-Javasolt méret: 1600 × 2000 px (hero) és 2400 × 1030 px (képsáv), WebP vagy AVIF.
-
-Amíg stockfotó van bent, a `.photo` és `.band__img` osztály egységes tónust ad
-nekik (`saturate(.92) contrast(1.03)` + finom sötét lefutás), hogy a paletta
-része legyenek, ne vendégek benne.
+A képsáv Unsplash-képét élesítés előtt érdemes letölteni a repóba, mert külső CDN-ről
+betölteni képet éles oldalon törékeny. A `.photo` és `.band__img` osztály egységes tónust
+ad a képeknek (`saturate(.92) contrast(1.03)` + finom sötét lefutás).
 
 ---
 
@@ -97,22 +85,32 @@ A cserélendő helyeket az oldalon **szaggatottan aláhúzott, sárgaréz szín�
 
 | Mi | Hol |
 |---|---|
-| Két hangulatkép letöltése a repóba (lásd fent) | `index.html` `<img>` blokkok |
-| A coach neve (csak ha szeretné) | `index.html` — `.prose` első bekezdése |
-| **Vélemények** | `index.html` — `#velemenyek`; jelenleg mintaszöveg |
-| E-mail, telefon, Facebook URL | `index.html`, jogi oldalak |
+| Egyéni vállalkozói nyilvántartási szám | `impresszum.html`, `adatvedelem.html` |
+| Facebook-oldal címe | `index.html` lábléc, `<!-- CSERE -->` komment |
+| Karina eredeti logófájlja (átlátszó háttérrel) | lásd „Logó” lent |
 | Cal.com esemény útvonala | `index.html` — `#calEmbed` `data-cal-link` attribútuma (lásd lent) |
-| Adatvédelmi és impresszum szövegek | `adatvedelem.html`, `impresszum.html` |
-| OG-kép URL-je | `index.html` `<head>` — most a vercel.app címre mutat, élesítéskor a saját domainre |
+| Adatvédelmi tájékoztató többi része | `adatvedelem.html` (időtartam, adatfeldolgozók) |
+| Saját domain | `index.html` `<head>` (canonical, og:url, og:image, JSON-LD), `robots.txt`, `sitemap.xml` — most mind a vercel.app címre mutat |
 | `noindex` meta törlése | mindhárom HTML `<head>` |
 
-> **A véleményeket kötelező valódira cserélni.** Kitalált ügyfélvéleményt
-> közzétenni fogyasztóvédelmi jogszabályba ütközik. A szekcióban erre
-> figyelmeztető szöveg is van — azt is töröld, amikor bekerülnek a valódiak.
+> **A vélemények valódiak, a közzétételükhöz a szerzők írásos hozzájárulása kell.**
 
-> Az asset-hivatkozásokon `?v=9` verziószám van. **Minden CSS/JS módosítás után
-> növeld meg** (`?v=10`), különben a visszatérő látogató egy órán át a régi
+> Az asset-hivatkozásokon `?v=10` verziószám van. **Minden CSS/JS módosítás után
+> növeld meg** (`?v=11`), különben a visszatérő látogató egy órán át a régi
 > fájlt kapja a Vercel cache-éből.
+
+---
+
+## SEO
+
+- **Kulcsszavak (Karina listája, max. 10):** coaching, séma, önismeret, minták, stressz
+  (elsődlegesek), önbizalom, szorongás, párkapcsolati problémák, kapcsolati problémák, család.
+  Szerepelnek a címben, a leírásban, a `keywords` metában és a látható szövegben.
+- **Strukturált adat:** `ProfessionalService` JSON-LD az `index.html` `<head>`-jében
+  (név, szakember, elérhetőség, székhely, ajánlatok).
+- `robots.txt` és `sitemap.xml` a gyökérben.
+- Élesítéskor: saját domain mindenhol (lásd fent), `noindex` törlése, Google Search Console
+  ellenőrzés és a sitemap beküldése.
 
 ---
 
@@ -208,23 +206,22 @@ Mind kikapcsol `prefers-reduced-motion` esetén, és JS nélkül is minden láts
 
 ---
 
-## Logó — „Sárkányfarok”
+## Logó — Karina saját arculata
 
-Egyetlen mozdulattal húzott, elvékonyodó S, a felső végén sárgaréz ponttal; mellette kézzel
-rajzolt monoline versál felirat. Minden forma útvonal, nincs betűtípus-függés.
+Karina logója (tűz és víz egy körben, arany lótusz, „SCIALLA – LÉLEKVEZETÉS”) raszteres,
+akvarelles kép. Amíg nincs meg az eredeti, átlátszó hátterű fájl, a kapott képből vágtuk ki,
+a papírhátteret helyi háttérbecsléssel átlátszóvá téve (`_logo/tools/LogoTools.cs`).
 
 | Fájl | Mire |
 |---|---|
-| `assets/img/logo/scialla-felirat.svg` / `-vilagos.svg` | csak a felirat: fejléc, lábléc, megosztási kép (ahol a jel máshol látszik, ne legyen két S egymás mellett) |
-| `assets/img/logo/scialla-logo.svg` | fekvő logó (jel + felirat) világos háttérre, önálló használatra |
-| `assets/img/logo/scialla-logo-vilagos.svg` | fekvő logó sötét háttérre, önálló használatra |
-| `assets/img/logo/scialla-jel.svg` / `-vilagos.svg` | csak a jel (hero, kis felületek) |
-| `assets/img/favicon.svg` | böngészőfül; apró méretre enyhén megvastagított jel |
-| `assets/img/apple-touch-icon.png`, `icon-192.png`, `icon-512.png` | telefonos ikonok (`site.webmanifest`) |
-| `assets/img/og-image.png` | 1200×630 megosztási kép |
-| `_logo/export/facebook-profilkep.png` | 720×720 Facebook-profilkép (körre vágva is jó) |
-| `_logo/export/facebook-boritokep.png` | 1640×624 Facebook-borító, a tartalom a mobilon is látszó középen |
+| `assets/img/logo/scialla-jel.png` | a kör alakú jel, a fejlécben a „SCIALLA” felirat mellett |
+| `assets/img/favicon-48.png` | böngészőfül |
+| `assets/img/apple-touch-icon.png`, `icon-192.png`, `icon-512.png` | telefonos ikonok (`site.webmanifest`), krém háttéren |
+| `assets/img/og-image.png` | 1200×630 megosztási kép: teljes logó + mottó (`_logo/render/og.html`) |
+| `_logo/export/scialla-logo-atlatszo.png`, `scialla-jel-atlatszo.png` | átlátszó hátterű kivágások |
 
-Színek: jel `#1F2A28`, pont `#7F6440`; sötét alapon `#E8E9E5` és `#C4A574`.
-A PNG-k a `_logo/render/*.html` lapokból készülnek headless Edge-dzsel (a `_logo` nem kerül fel a deployra).
-Az irányok összevetése: `_logo/index.html`.
+- A fejlécben csak a jel és a talpas, ritkított „SCIALLA” felirat van (a teljes logó apróban
+  olvashatatlan); 375 px alatt csak a jel.
+- Sötét háttéren (lábléc) a logó felirata nem olvasható, ott csak szöveges „SCIALLA / Lélekvezetés” áll.
+- A korábbi saját tervezésű „Sárkányfarok” logó a `_logo/sarkanyfarok/` mappában van archiválva.
+- **Ha megjön az eredeti logófájl**, a fenti PNG-ket abból kell újragenerálni.
