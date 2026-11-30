@@ -1,7 +1,6 @@
-# Élesítéskor a Sitemap címe a saját domainre írandó.
 # Amíg az oldalakon noindex van, a keresők nem veszik fel őket a találatok közé.
 User-agent: *
 Allow: /
 Disallow: /_logo/
 
-Sitemap: https://scalia-sable.vercel.app/sitemap.xml
+Sitemap: https://www.scialla.hu/sitemap.xml

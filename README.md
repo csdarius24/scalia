@@ -88,7 +88,7 @@ A cserélendő helyeket az oldalon **szaggatottan aláhúzott, sárgaréz szín�
 | Egyéni vállalkozói nyilvántartási szám | `impresszum.html`, `adatvedelem.html` |
 | Cal.com esemény útvonala | `index.html` — `#calEmbed` `data-cal-link` attribútuma (lásd lent) |
 | Adatvédelmi tájékoztató többi része | `adatvedelem.html` (időtartam, adatfeldolgozók) |
-| Saját domain | `index.html` `<head>` (canonical, og:url, og:image, JSON-LD), `robots.txt`, `sitemap.xml` — most mind a vercel.app címre mutat |
+| `noindex` törlése élesítéskor | a saját domain (www.scialla.hu) már be van kötve, minden cím arra mutat |
 | `noindex` meta törlése | mindhárom HTML `<head>` |
 
 > **A vélemények valódiak, a közzétételükhöz a szerzők írásos hozzájárulása kell.**
@@ -107,7 +107,7 @@ A cserélendő helyeket az oldalon **szaggatottan aláhúzott, sárgaréz szín�
 - **Strukturált adat:** `ProfessionalService` JSON-LD az `index.html` `<head>`-jében
   (név, szakember, elérhetőség, székhely, ajánlatok).
 - `robots.txt` és `sitemap.xml` a gyökérben.
-- Élesítéskor: saját domain mindenhol (lásd fent), `noindex` törlése, Google Search Console
+- Saját domain: **https://www.scialla.hu** (DotRoll DNS: `A @ 76.76.21.21`, `CNAME www cname.vercel-dns.com`; a `scialla.hu` 308-cal a www-re irányít). Élesítéskor: `noindex` törlése, Google Search Console
   ellenőrzés és a sitemap beküldése.
 
 ---
@@ -178,7 +178,7 @@ adatkezelési hozzájárulás*. Magyar nyelvű, mezőnkénti hibaüzenetek; spam
 
 **Küldés:** a `#contactForm` `action` attribútuma dönt.
 
-- `mailto:hello@scialla.hu` (jelenleg): a látogató levelezőprogramja nyílik meg a kitöltött levéllel.
+- `mailto:karina@scialla.hu` (jelenleg): a látogató levelezőprogramja nyílik meg a kitöltött levéllel.
 - `https://formspree.io/f/…` (ajánlott élesben): háttérben küld, utána köszönő üzenet jelenik meg.
   Ingyenes Formspree fiók → új űrlap → az URL-t az `action`-be. Más szolgáltató is jó,
   ha JSON választ ad `Accept: application/json` fejlécre.
