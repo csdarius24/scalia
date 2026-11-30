@@ -53,7 +53,7 @@ Kézi deployhoz: `npx vercel --prod`
 | 02 | Miben segítek | hajszálvonalas sorindex |
 | 03 | Kinek szól | Nebbia sáv, sticky cím + kétszintű lista |
 | 04 | Rólam | sticky név + titulusok + a „scialla” szó jelentése, mellette a bemutatkozás |
-| 05 | Hogyan dolgozunk | négylépéses idővonal |
+| 05 | Hogyan dolgozom | négylépéses idővonal |
 | 06 | Képsáv | teljes szélességű fotó, 21:9 |
 | 07 | Szemlélet | teljes szélességű sötét sáv, egy mondat |
 | 08 | Vélemények | tipográfiai idézetek, kártya nélkül |
@@ -85,7 +85,6 @@ A cserélendő helyeket az oldalon **szaggatottan aláhúzott, sárgaréz szín�
 
 | Mi | Hol |
 |---|---|
-| Egyéni vállalkozói nyilvántartási szám | `impresszum.html`, `adatvedelem.html` |
 | Cal.com esemény útvonala | `index.html` — `#calEmbed` `data-cal-link` attribútuma (lásd lent) |
 | Adatvédelmi tájékoztató többi része | `adatvedelem.html` (időtartam, adatfeldolgozók) |
 | `noindex` törlése élesítéskor | a saját domain (www.scialla.hu) már be van kötve, minden cím arra mutat |
