@@ -86,8 +86,6 @@ A cserélendő helyeket az oldalon **szaggatottan aláhúzott, sárgaréz szín�
 | Mi | Hol |
 |---|---|
 | Egyéni vállalkozói nyilvántartási szám | `impresszum.html`, `adatvedelem.html` |
-| Facebook-oldal címe | `index.html` lábléc, `<!-- CSERE -->` komment |
-| Karina eredeti logófájlja (átlátszó háttérrel) | lásd „Logó” lent |
 | Cal.com esemény útvonala | `index.html` — `#calEmbed` `data-cal-link` attribútuma (lásd lent) |
 | Adatvédelmi tájékoztató többi része | `adatvedelem.html` (időtartam, adatfeldolgozók) |
 | Saját domain | `index.html` `<head>` (canonical, og:url, og:image, JSON-LD), `robots.txt`, `sitemap.xml` — most mind a vercel.app címre mutat |
@@ -209,8 +207,8 @@ Mind kikapcsol `prefers-reduced-motion` esetén, és JS nélkül is minden láts
 ## Logó — Karina saját arculata
 
 Karina logója (tűz és víz egy körben, arany lótusz, „SCIALLA – LÉLEKVEZETÉS”) raszteres,
-akvarelles kép. Amíg nincs meg az eredeti, átlátszó hátterű fájl, a kapott képből vágtuk ki,
-a papírhátteret helyi háttérbecsléssel átlátszóvá téve (`_logo/tools/LogoTools.cs`).
+akvarelles kép. Forrás: Karina átlátszó hátterű eredetije (`_logo/export/scialla-logo-eredeti.png`);
+a jel és az ikonok ebből vannak kivágva és méretezve (`_logo/tools/LogoTools.cs`).
 
 | Fájl | Mire |
 |---|---|
@@ -224,4 +222,4 @@ a papírhátteret helyi háttérbecsléssel átlátszóvá téve (`_logo/tools/L
   olvashatatlan); 375 px alatt csak a jel.
 - Sötét háttéren (lábléc) a logó felirata nem olvasható, ott csak szöveges „SCIALLA / Lélekvezetés” áll.
 - A korábbi saját tervezésű „Sárkányfarok” logó a `_logo/sarkanyfarok/` mappában van archiválva.
-- **Ha megjön az eredeti logófájl**, a fenti PNG-ket abból kell újragenerálni.
+- Az eredeti szinte teljesen félig átlátszó, sötét háttéren színes szélek látszanak benne: csak világos háttéren használjuk.
