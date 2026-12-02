@@ -70,10 +70,10 @@ Kézi deployhoz: `npx vercel --prod`
 | Hol | Kép |
 |---|---|
 | Hero | Karina saját fotója: `assets/img/karina-1000.jpg` és `karina-640.jpg` (srcset) |
-| Képsáv | Unsplash `photo-1703914647827-5e4d2e7d5365` — tea laptop mellett, CDN-linkkel |
+| Képsáv | Unsplash `photo-1703914647827-5e4d2e7d5365` — tea laptop mellett: `assets/img/kepsav-2000.jpg` (asztal) és `kepsav-1000.jpg` (mobil) |
 
-A képsáv Unsplash-képét élesítés előtt érdemes letölteni a repóba, mert külső CDN-ről
-betölteni képet éles oldalon törékeny. A `.photo` és `.band__img` osztály egységes tónust
+Minden kép és betűtípus a saját tárhelyről töltődik, az oldal nem küld kérést külső szolgáltatónak
+(az űrlap beküldését kivéve). A `.photo` és `.band__img` osztály egységes tónust
 ad a képeknek (`saturate(.92) contrast(1.03)` + finom sötét lefutás).
 
 ---
@@ -90,7 +90,7 @@ A cserélendő helyeket az oldalon **szaggatottan aláhúzott, sárgaréz szín�
 | `noindex` törlése élesítéskor | a saját domain (www.scialla.hu) már be van kötve, minden cím arra mutat |
 | `noindex` meta törlése | mindhárom HTML `<head>` |
 
-> **A vélemények valódiak, a közzétételükhöz a szerzők írásos hozzájárulása kell.**
+> **A vélemények valódiak, a szerzők írásos hozzájárulása Karinánál megvan.** A lemondási feltételt (ÁSZF) jogász átnézte.
 
 > Az asset-hivatkozásokon `?v=12` verziószám van. **Minden CSS/JS módosítás után
 > növeld meg** (`?v=13`), különben a visszatérő látogató egy órán át a régi
@@ -123,7 +123,9 @@ A cserélendő helyeket az oldalon **szaggatottan aláhúzott, sárgaréz szín�
 | `--ottone` | `#7F6440` | akcent világos alapon |
 | `--ottone-chiaro` | `#C4A574` | akcent sötét alapon |
 
-Betűk: **Newsreader** (címek, 200–400 súly) + **Schibsted Grotesk** (szöveg, UI).
+Betűk: **Newsreader** (címek, 200–500 súly, dőlt is) + **Schibsted Grotesk** (szöveg, UI), saját tárhelyről:
+`assets/fonts/*.woff2` (változtatható vastagság, latin + latin-ext — a magyar ő/ű a latin-extben), `@font-face` a
+`styles.css` elején, a főoldal két latin fájlt előtölt. Licenc: SIL Open Font License 1.1.
 Töréspontok: 600 / 900 / 1000 / 1200 px. 1000 px alatt a fejlécben „Menü” gomb nyit egy
 teljes képernyős menüt (csak JS-sel), és alsó sticky CTA sáv jelenik meg a hero elhagyása után.
 
@@ -222,3 +224,22 @@ a jel és az ikonok ebből vannak kivágva és méretezve (`_logo/tools/LogoTool
 - Sötét háttéren (lábléc) a logó felirata nem olvasható, ott csak szöveges „SCIALLA / Lélekvezetés” áll.
 - A korábbi saját tervezésű „Sárkányfarok” logó a `_logo/sarkanyfarok/` mappában van archiválva.
 - Az eredeti szinte teljesen félig átlátszó, sötét háttéren színes szélek látszanak benne: csak világos háttéren használjuk.
+
+---
+
+## Levelezés (karina@scialla.hu) — DNS
+
+A postafiók a DotRoll cPanel-tárhelyén van; a domain DNS-zónája a DotRoll domainkezelőjében
+(nem a cPanelben — a cPanel „SPF telepítése / DKIM engedélyezése” gombjai oda nem írnak).
+
+| Rekord | Típus | Érték |
+|---|---|---|
+| `scialla.hu` | MX | `10 mail.scialla.hu` |
+| `mail.scialla.hu`, `webmail.scialla.hu` | A | `185.33.55.1` |
+| `scialla.hu` | TXT (SPF) | `v=spf1 mx include:spf.webspacecontrol.com ~all` |
+| `default._domainkey.scialla.hu` | TXT (DKIM) | a cPanel „E-mail védelem” oldalán generált 2048 bites kulcs |
+| `_dmarc.scialla.hu` | TXT (DMARC) | `v=DMARC1; p=none` |
+
+Levelezőprogram: IMAP/SMTP szerver `thcjpdwx.loginssl.com` (993 / 465, SSL), felhasználónév a teljes cím.
+A kimenő szerver 185.33.55.231 (cpmail01-mailout1.webspacecontrol.com), ezt az `include` lefedi.
+Pár hét hibátlan működés után az SPF `~all` → `-all`, a DMARC `p=none` → `p=quarantine` szigorítható.

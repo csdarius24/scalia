@@ -28,9 +28,6 @@
 <link rel="icon" href="assets/img/icon-192.png" type="image/png" sizes="192x192">
 <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
 <link rel="manifest" href="site.webmanifest">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="preconnect" href="https://images.unsplash.com" crossorigin>
 
 <script type="application/ld+json">
 {
@@ -77,8 +74,9 @@
   ]
 }
 </script>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,200..500;1,6..72,200..400&family=Schibsted+Grotesk:wght@400..600&display=swap">
-<link rel="stylesheet" href="assets/styles.css?v=12">
+<link rel="preload" href="assets/fonts/newsreader-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/schibsted-grotesk-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/styles.css?v=13">
 <script>document.documentElement.className += " js";</script>
 </head>
 
@@ -332,12 +330,12 @@
 
   <!-- ========================================================== 06 KÉPSÁV -->
   <figure class="band reveal">
-    <!-- Hangulatkép az online beszélgetéshez (szabad felhasználású Unsplash-fotó) -->
+    <!-- Hangulatkép az online beszélgetéshez (Unsplash-fotó, photo-1703914647827-5e4d2e7d5365, saját tárhelyről) -->
     <picture>
       <source media="(min-width: 900px)"
-              srcset="https://images.unsplash.com/photo-1703914647827-5e4d2e7d5365?auto=format&amp;fit=crop&amp;w=2000&amp;h=857&amp;q=80">
+              srcset="assets/img/kepsav-2000.jpg">
       <img class="band__img"
-           src="https://images.unsplash.com/photo-1703914647827-5e4d2e7d5365?auto=format&amp;fit=crop&amp;w=1000&amp;h=667&amp;q=80"
+           src="assets/img/kepsav-1000.jpg"
            alt="Teáscsésze egy laptop mellett, csendes otthoni sarokban"
            width="1000" height="667" loading="lazy" decoding="async">
     </picture>
@@ -373,7 +371,7 @@
       </div>
 
       <ul class="quotes">
-        <!-- Valódi vélemények; a közzétételhez a szerzők írásos hozzájárulása kell -->
+        <!-- Valódi vélemények; a szerzők írásos hozzájárulása Karinánál megvan -->
         <li class="quote quote--lead reveal">
           <span class="quote__mark" aria-hidden="true">&ldquo;</span>
           <blockquote>
@@ -828,6 +826,6 @@
   <a class="btn btn--primary btn--block" href="#foglalas">Időpontot foglalok</a>
 </div>
 
-<script src="assets/script.js?v=12" defer></script>
+<script src="assets/script.js?v=13" defer></script>
 </body>
 </html>
