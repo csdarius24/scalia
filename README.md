@@ -85,7 +85,7 @@ A cserélendő helyeket az oldalon **szaggatottan aláhúzott, sárgaréz szín�
 
 | Mi | Hol |
 |---|---|
-| Cal.com esemény útvonala | `index.html` — `#calEmbed` `data-cal-link` attribútuma (lásd lent) |
+| Cal.com (ha lesz) | `index.html` — `#calEmbed` `data-cal-link`; akkor az adatvédelmi tájékoztatóba is be kell írni |
 | Adatvédelmi tájékoztató többi része | `adatvedelem.html` (időtartam, adatfeldolgozók) |
 | `noindex` törlése élesítéskor | a saját domain (www.scialla.hu) már be van kötve, minden cím arra mutat |
 | `noindex` meta törlése | mindhárom HTML `<head>` |
@@ -177,8 +177,8 @@ adatkezelési hozzájárulás*. Magyar nyelvű, mezőnkénti hibaüzenetek; spam
 
 **Küldés:** a `#contactForm` `action` attribútuma dönt.
 
-- `mailto:karina@scialla.hu` (jelenleg): a látogató levelezőprogramja nyílik meg a kitöltött levéllel.
-- `https://formspree.io/f/…` (élesben): háttérben küld, utána köszönő üzenet jelenik meg. A témák és az időpontok egy sorba fűzve mennek, a levél tárgya „Új jelentkezés a weboldalról — [név]”, válaszcím a megadott e-mail. A Formspree-ben a reCAPTCHA legyen kikapcsolva.
+- `mailto:karina@scialla.hu`: tartalék — a látogató levelezőprogramja nyílik meg a kitöltött levéllel.
+- **Jelenleg:** `https://formspree.io/f/xkjrdyao` („SCIALLA weboldal” form, címzett karina@scialla.hu): háttérben küld, utána köszönő üzenet jelenik meg. A témák és az időpontok egy sorba fűzve mennek, a levél tárgya „Új jelentkezés a weboldalról — [név]”, válaszcím a megadott e-mail. A Formspree-ben a reCAPTCHA legyen kikapcsolva.
   Ingyenes Formspree fiók → új űrlap → az URL-t az `action`-be. Más szolgáltató is jó,
   ha JSON választ ad `Accept: application/json` fejlécre.
 

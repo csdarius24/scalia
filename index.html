@@ -681,12 +681,12 @@
         </div>
 
         <!--
-          CSERE: az action-be a Formspree-form címe kerül, pl. action="https://formspree.io/f/abcdwxyz"
-          (a Formspree-ben a reCAPTCHA legyen kikapcsolva, mert a küldés a háttérben történik).
-          Amíg mailto:, a küldés a látogató levelezőprogramját nyitja meg kitöltött levéllel.
+          Űrlapküldés: Formspree („SCIALLA weboldal” form, címzett: karina@scialla.hu).
+          A Formspree-ben a reCAPTCHA ki van kapcsolva, mert a küldés a háttérben történik (script.js).
+          JavaScript nélkül a böngésző sima POST-tal küld, és a Formspree saját köszönőoldalára jut.
         -->
-        <form class="form reveal d1" id="contactForm" action="mailto:karina@scialla.hu" method="post"
-              enctype="text/plain" novalidate>
+        <form class="form reveal d1" id="contactForm" action="https://formspree.io/f/xkjrdyao" method="post"
+              novalidate>
 
           <div class="form__row form__row--2">
             <div class="field">
