@@ -384,11 +384,23 @@
         return;
       }
 
+      // A többválasztós mezőket egy-egy olvasható sorrá fűzzük, és tárgysort adunk
+      // a levélnek (a Formspree a „_subject” mezőt használja tárgyként, az „email”-t válaszcímként).
+      var payload = new FormData(form);
+      ["tema", "idopont"].forEach(function (key) {
+        var values = payload.getAll(key);
+        payload.delete(key);
+        payload.append(key, values.join(", ") || "—");
+      });
+      payload.delete("hozzajarulas");
+      payload.append("hozzajarulas", "Igen, elfogadta az adatvédelmi tájékoztatót");
+      payload.append("_subject", "Új jelentkezés a weboldalról — " + (payload.get("nev") || ""));
+
       submitBtn.disabled = true;
       submitBtn.classList.add("is-sending");
       fetch(action, {
         method: "POST",
-        body: new FormData(form),
+        body: payload,
         headers: { Accept: "application/json" }
       })
         .then(function (res) {

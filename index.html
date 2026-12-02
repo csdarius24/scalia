@@ -78,7 +78,7 @@
 }
 </script>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,200..500;1,6..72,200..400&family=Schibsted+Grotesk:wght@400..600&display=swap">
-<link rel="stylesheet" href="assets/styles.css?v=10">
+<link rel="stylesheet" href="assets/styles.css?v=12">
 <script>document.documentElement.className += " js";</script>
 </head>
 
@@ -165,7 +165,7 @@
         <div class="photo reveal d2">
           <img src="assets/img/karina-1000.jpg"
                srcset="assets/img/karina-640.jpg 640w, assets/img/karina-1000.jpg 1000w"
-               sizes="(min-width: 900px) 42vw, 100vw"
+               sizes="(min-width: 900px) 420px, (min-width: 480px) 420px, 100vw"
                alt="Katancsity Karina portréja egy téglafal előtt"
                width="1000" height="1462"
                fetchpriority="high" decoding="async">
@@ -173,7 +173,7 @@
         <figcaption class="hero__caption reveal d3">
           <p class="hero__name">Katancsity Karina</p>
           <p class="hero__role">Családi- és párkapcsolati coach, andragógus, művelődési és felnőttképzési menedzser</p>
-          <p class="hero__note">„Amikor velem beszélsz, ezt a téglafalat fogod látni a hátam mögött.”</p>
+          <p class="hero__note">Amikor velem beszélsz, ezt a téglafalat fogod látni a hátam mögött.</p>
         </figcaption>
       </figure>
 
@@ -681,9 +681,9 @@
         </div>
 
         <!--
-          CSERE: az action-be a Formspree (vagy más űrlapszolgáltató) végpontja kerül, pl.
-          action="https://formspree.io/f/abcdwxyz". Amíg mailto:, a küldés a látogató
-          levelezőprogramját nyitja meg kitöltött levéllel.
+          CSERE: az action-be a Formspree-form címe kerül, pl. action="https://formspree.io/f/abcdwxyz"
+          (a Formspree-ben a reCAPTCHA legyen kikapcsolva, mert a küldés a háttérben történik).
+          Amíg mailto:, a küldés a látogató levelezőprogramját nyitja meg kitöltött levéllel.
         -->
         <form class="form reveal d1" id="contactForm" action="mailto:karina@scialla.hu" method="post"
               enctype="text/plain" novalidate>
@@ -828,6 +828,6 @@
   <a class="btn btn--primary btn--block" href="#foglalas">Időpontot foglalok</a>
 </div>
 
-<script src="assets/script.js?v=10" defer></script>
+<script src="assets/script.js?v=12" defer></script>
 </body>
 </html>

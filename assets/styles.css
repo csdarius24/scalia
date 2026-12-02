@@ -9,6 +9,7 @@
   /* paletta */
   --carta:#FAF9F7;
   --nebbia:#EFEEEA;
+  --homok:#EFE6DD;  /* hero háttér: a portré téglafalának világos, meleg árnyalata */
   --ink:#1F2A28;
   --ink-hover:#2C3A37;
   --pietra:#5C6461;
@@ -146,9 +147,11 @@ h3{font-size:1.25rem;line-height:1.3;font-weight:400}
 .site-header{
   position:sticky;top:0;z-index:50;
   background:var(--carta);
-  transition:box-shadow .2s var(--ease);
+  transition:box-shadow .2s var(--ease),background-color .3s var(--ease);
 }
 .site-header.is-scrolled{box-shadow:inset 0 -1px 0 var(--filo)}
+/* a lap tetején a fejléc a hero meleg hátterét veszi fel, görgetéskor visszavált */
+body:has(.hero) .site-header:not(.is-scrolled){background:var(--homok)}
 .site-header__inner{
   display:flex;align-items:center;justify-content:space-between;gap:20px;
   min-height:var(--header-h);
@@ -249,7 +252,10 @@ html.nav-open .mobile-cta{transform:translateY(115%)}
 @media (max-width:374px){.site-header .logotype__name{display:none}}
 
 /* --- 7. Hero ------------------------------------------------------------- */
-.hero{padding-block:clamp(48px,9vw,112px) clamp(64px,10vw,128px)}
+.hero{padding-block:clamp(48px,9vw,112px) clamp(64px,10vw,128px);background:var(--homok)}
+.hero .trust{border-top-color:rgba(127,100,64,.22)}
+.hero .trust li + li{border-left-color:rgba(127,100,64,.22)}
+.hero__media{max-width:420px}
 .hero__inner{grid-column:content;display:grid;gap:clamp(40px,7vw,64px);align-items:center}
 .hero__title{
   font-size:clamp(2.375rem,8.5vw,4.5rem);line-height:1.04;letter-spacing:-.02em;
@@ -809,12 +815,12 @@ html.nav-open .mobile-cta{transform:translateY(115%)}
   .btn{min-height:52px}
   .btn--sm{min-height:44px}
 
-  /* hero: 7/5, a portré a viewport jobb széléig fut */
+  /* hero: szöveg balra, a portré kisebb, keretezett oszlopban jobbra */
   .hero__inner{
-    grid-column:content-start / full-end;
-    grid-template-columns:minmax(0,7fr) minmax(0,5fr);
-    gap:clamp(40px,5vw,80px);
+    grid-template-columns:minmax(0,7fr) minmax(0,4fr);
+    gap:clamp(40px,6vw,96px);
   }
+  .hero__media{justify-self:end;width:100%}
 
   /* bemutatkozás fotó nélkül: sticky cím balra, szöveg jobbra */
   .about__inner{grid-template-columns:minmax(0,.42fr) minmax(0,.58fr);gap:64px}
@@ -840,8 +846,6 @@ html.nav-open .mobile-cta{transform:translateY(115%)}
   .quote:not(.quote--lead){padding-left:clamp(0px,8vw,120px)}
   .quote:not(.quote--lead) blockquote{max-width:58ch}
 
-  /* a portré a jobb szélig fut, a képaláírás viszont maradjon a margón belül */
-  .hero__caption{padding-right:var(--gutter)}
 
   /* GYIK: sticky cím + lista */
   .faq{grid-template-columns:minmax(0,.36fr) minmax(0,.64fr);gap:64px;align-items:start}

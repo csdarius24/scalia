@@ -92,8 +92,8 @@ A cserélendő helyeket az oldalon **szaggatottan aláhúzott, sárgaréz szín�
 
 > **A vélemények valódiak, a közzétételükhöz a szerzők írásos hozzájárulása kell.**
 
-> Az asset-hivatkozásokon `?v=10` verziószám van. **Minden CSS/JS módosítás után
-> növeld meg** (`?v=11`), különben a visszatérő látogató egy órán át a régi
+> Az asset-hivatkozásokon `?v=12` verziószám van. **Minden CSS/JS módosítás után
+> növeld meg** (`?v=13`), különben a visszatérő látogató egy órán át a régi
 > fájlt kapja a Vercel cache-éből.
 
 ---
@@ -178,7 +178,7 @@ adatkezelési hozzájárulás*. Magyar nyelvű, mezőnkénti hibaüzenetek; spam
 **Küldés:** a `#contactForm` `action` attribútuma dönt.
 
 - `mailto:karina@scialla.hu` (jelenleg): a látogató levelezőprogramja nyílik meg a kitöltött levéllel.
-- `https://formspree.io/f/…` (ajánlott élesben): háttérben küld, utána köszönő üzenet jelenik meg.
+- `https://formspree.io/f/…` (élesben): háttérben küld, utána köszönő üzenet jelenik meg. A témák és az időpontok egy sorba fűzve mennek, a levél tárgya „Új jelentkezés a weboldalról — [név]”, válaszcím a megadott e-mail. A Formspree-ben a reCAPTCHA legyen kikapcsolva.
   Ingyenes Formspree fiók → új űrlap → az URL-t az `action`-be. Más szolgáltató is jó,
   ha JSON választ ad `Accept: application/json` fejlécre.
 
