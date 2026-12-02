@@ -243,3 +243,16 @@ A postafiók a DotRoll cPanel-tárhelyén van; a domain DNS-zónája a DotRoll d
 Levelezőprogram: IMAP/SMTP szerver `thcjpdwx.loginssl.com` (993 / 465, SSL), felhasználónév a teljes cím.
 A kimenő szerver 185.33.55.231 (cpmail01-mailout1.webspacecontrol.com), ezt az `include` lefedi.
 Pár hét hibátlan működés után az SPF `~all` → `-all`, a DMARC `p=none` → `p=quarantine` szigorítható.
+
+---
+
+## Köszönőoldal és válaszsablonok
+
+- Sikeres űrlapküldés után az oldal a `koszonjuk.html`-re lép (noindex, nincs a sitemapben).
+  Mit kap a látogató: mi történik most (3 lépés), hasznos linkek, krízisvonal (116-123, 112).
+  Ha a Rapid Segítséget választotta, egy plusz mondat jelenik meg (a választás `sessionStorage`-ban
+  megy át, személyes adat nem).
+- JavaScript nélkül a Formspree saját köszönőoldala jelenik meg (az egyedi átirányítás ott fizetős).
+- Automatikus visszaigazoló e-mail nincs (a Formspree-nél fizetős; a cPanel automatikus válasza
+  minden bejövő levélre válaszolna). Helyette Karina személyes válaszsablonjai: `_sablonok/valasz-sablonok.md`
+  (nem kerül a deployra).

@@ -681,18 +681,10 @@ html.nav-open .mobile-cta{transform:translateY(115%)}
 .form__status:empty{display:none}
 .form__status.is-error{color:#9B3B2E}
 
-.form-done{
-  display:grid;gap:14px;justify-items:start;align-content:start;
-  padding:clamp(28px,5vw,48px);background:var(--nebbia);border-radius:3px;
-  animation:rise .6s var(--ease) both;
-}
-.form-done[hidden]{display:none}
-.form-done:focus{outline:none}
+/* pipás animáció: a köszönőoldal tetején (koszonjuk.html) */
 .form-done__mark{width:52px;height:52px;fill:none;stroke:var(--ottone);stroke-width:1.5}
 .form-done__mark circle{stroke-dasharray:151;stroke-dashoffset:151;animation:draw .8s var(--ease) .1s forwards}
 .form-done__mark path{stroke-dasharray:36;stroke-dashoffset:36;animation:draw .45s var(--ease) .75s forwards}
-.form-done__title{font-size:clamp(1.5rem,3vw,2rem);line-height:1.2}
-.form-done__text{color:var(--pietra);max-width:34em}
 
 @keyframes spin{to{transform:rotate(360deg)}}
 @keyframes draw{to{stroke-dashoffset:0}}
@@ -938,7 +930,6 @@ html.nav-open .mobile-cta{transform:translateY(115%)}
   /* űrlap: bal oldalon a sticky bevezető, jobbra az űrlap */
   .contact{grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(48px,6vw,96px);align-items:start}
   .contact__intro{position:sticky;top:calc(var(--header-h) + 40px)}
-  .form-done{grid-column:2}
 
   /* footer */
   .site-footer__inner{grid-template-columns:1.6fr 1fr 1fr;gap:48px}
@@ -988,6 +979,26 @@ html.nav-open .mobile-cta{transform:translateY(115%)}
   text-underline-offset:5px;text-decoration-thickness:1px;
 }
 .back-link:hover{color:var(--ottone)}
+
+/* --- 20b. Köszönőoldal (sikeres űrlapküldés után) ----------------------- */
+.thanks__mark{display:block;margin-bottom:24px}
+.thanks__lead{
+  margin-top:16px;max-width:36em;
+  font-size:clamp(1.0625rem,1.6vw,1.1875rem);line-height:1.6;color:var(--pietra);
+}
+.thanks__steps{list-style:none;counter-reset:lepes;padding:0;display:grid;gap:18px}
+.thanks__steps li{counter-increment:lepes;position:relative;padding-left:44px;color:var(--pietra)}
+.thanks__steps li::before{
+  content:"0" counter(lepes);position:absolute;left:0;top:.1em;
+  font-size:.75rem;font-weight:600;letter-spacing:.1em;color:var(--ottone);
+}
+.thanks__steps strong{color:var(--ink);font-weight:600}
+.legal__body .thanks__links{list-style:none;padding:0;gap:10px}
+.thanks__links a{color:var(--ink);text-underline-offset:4px;text-decoration-color:var(--ottone)}
+.thanks__links a:hover{color:var(--ottone)}
+.thanks__crisis{padding:20px 24px;background:var(--nebbia);border-radius:3px}
+.thanks__crisis h2{font-size:1.0625rem}
+.thanks__crisis a{color:var(--ink);font-weight:600}
 
 /* --- 21. Csökkentett mozgás (mindig a fájl végén) ------------------------ */
 @media (prefers-reduced-motion:reduce){

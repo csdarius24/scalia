@@ -287,7 +287,6 @@
   // a látogató levelezőjét nyitja meg kitöltött levéllel.
   var form = document.getElementById("contactForm");
   if (form) {
-    var formDone = document.getElementById("formDone");
     var formStatus = document.getElementById("formStatus");
     var submitBtn = form.querySelector(".form__btn");
     var required = form.querySelectorAll("[required]");
@@ -334,13 +333,14 @@
       });
     }
 
+    // Sikeres küldés után a köszönőoldalra lépünk. A választott szolgáltatást
+    // (személyes adatot nem) a böngészőfülön adjuk át, hogy az oldal ahhoz igazodjon.
     var finish = function () {
-      form.hidden = true;
-      if (formDone) {
-        formDone.hidden = false;
-        formDone.focus({ preventScroll: true });
-        formDone.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "center" });
-      }
+      try {
+        var chosen = form.querySelector("[name='szolgaltatas']:checked");
+        window.sessionStorage.setItem("scialla-szolgaltatas", chosen ? chosen.value : "");
+      } catch (err) { /* privát mód: a köszönőoldal az általános szöveget mutatja */ }
+      window.location.href = "koszonjuk.html";
     };
 
     var buildMailto = function () {
@@ -419,6 +419,18 @@
           submitBtn.classList.remove("is-sending");
         });
     });
+  }
+
+  /* --- 4f. Köszönőoldal ------------------------------------------------- */
+  var thanksTitle = document.getElementById("koszonoCim");
+  if (thanksTitle) {
+    try {
+      if (window.sessionStorage.getItem("scialla-szolgaltatas") === "Rapid Segítség") {
+        document.getElementById("koszonoRapid").hidden = false;
+      }
+    } catch (err) { /* nincs tárhely: marad az általános szöveg */ }
+    // a felolvasó azonnal a visszaigazolást olvassa fel
+    thanksTitle.focus({ preventScroll: true });
   }
 
   /* --- 5. Copyright évszám ---------------------------------------------- */
