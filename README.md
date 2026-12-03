@@ -241,6 +241,7 @@ A postafiók a DotRoll cPanel-tárhelyén van; a domain DNS-zónája a DotRoll d
 | `scialla.hu` | MX | `10 mail.scialla.hu` |
 | `mail.scialla.hu`, `webmail.scialla.hu` | A | `185.33.55.1` |
 | `scialla.hu` | TXT (SPF) | `v=spf1 mx include:spf.webspacecontrol.com ~all` |
+| `scialla.hu` | TXT | `google-site-verification=k8N_CLihlYloCVJ94OZ_NBtzwdygk4Es3-qLmRp9L8E` (Search Console — ne töröld) |
 | `default._domainkey.scialla.hu` | TXT (DKIM) | a cPanel „E-mail védelem” oldalán generált 2048 bites kulcs |
 | `_dmarc.scialla.hu` | TXT (DMARC) | `v=DMARC1; p=none` |
 
