@@ -1,4 +1,4 @@
-# Amíg az oldalakon noindex van, a keresők nem veszik fel őket a találatok közé.
+# A köszönőoldal és a 404-es oldal saját noindex jelzést visel; a _logo és _sablonok nem kerül a deployra.
 User-agent: *
 Allow: /
 Disallow: /_logo/

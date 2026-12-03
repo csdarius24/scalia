@@ -78,22 +78,25 @@ ad a képeknek (`saturate(.92) contrast(1.03)` + finom sötét lefutás).
 
 ---
 
-## Amit ki kell cserélni élesítés előtt
+## Állapot: élesítve (2026. december 3.)
 
-A cserélendő helyeket az oldalon **szaggatottan aláhúzott, sárgaréz színű
-`[ szögletes zárójeles ]` szöveg** jelöli — így az ügyfél is látja, mi hiányzik.
+Az oldal él a **https://www.scialla.hu** címen, a keresők indexelhetik. Helyőrző (`[ … ]`,
+a `.ph` osztály) egyik oldalon sem maradt; ha később új kerül be, az oldalon szaggatottan
+aláhúzott, sárgaréz színnel látszik.
 
-| Mi | Hol |
+| Oldal | Keresőkben |
 |---|---|
-| Cal.com (ha lesz) | `index.html` — `#calEmbed` `data-cal-link`; akkor az adatvédelmi tájékoztatóba is be kell írni |
-| Adatvédelmi tájékoztató többi része | `adatvedelem.html` (időtartam, adatfeldolgozók) |
-| `noindex` törlése élesítéskor | a saját domain (www.scialla.hu) már be van kötve, minden cím arra mutat |
-| `noindex` meta törlése | mindhárom HTML `<head>` |
+| `index.html`, `impresszum.html`, `adatvedelem.html` | igen (`index, follow`, a `sitemap.xml`-ben) |
+| `koszonjuk.html`, `404.html` | nem (`noindex`) |
 
-> **A vélemények valódiak, a szerzők írásos hozzájárulása Karinánál megvan.** A lemondási feltételt (ÁSZF) jogász átnézte.
+- **Vélemények:** valódiak, a szerzők írásos hozzájárulása Karinánál megvan.
+- **Jogi szövegek:** az ÁSZF-et és az adatvédelmi tájékoztatót jogász átnézte; a tájékoztató
+  hatályos: 2026. december 3., adatmegőrzés: 2 év, illetve a hozzájárulás visszavonásáig.
+- **Ha később bekerül:** Cal.com (`#calEmbed` `data-cal-link`) vagy látogatottságmérés —
+  mindkettőt az adatvédelmi tájékoztatóba is be kell írni.
 
-> Az asset-hivatkozásokon `?v=12` verziószám van. **Minden CSS/JS módosítás után
-> növeld meg** (`?v=13`), különben a visszatérő látogató egy órán át a régi
+> Az asset-hivatkozásokon `?v=14` verziószám van. **Minden CSS/JS módosítás után
+> növeld meg** (`?v=15`), különben a visszatérő látogató egy órán át a régi
 > fájlt kapja a Vercel cache-éből.
 
 ---
@@ -106,8 +109,9 @@ A cserélendő helyeket az oldalon **szaggatottan aláhúzott, sárgaréz szín�
 - **Strukturált adat:** `ProfessionalService` JSON-LD az `index.html` `<head>`-jében
   (név, szakember, elérhetőség, székhely, ajánlatok).
 - `robots.txt` és `sitemap.xml` a gyökérben.
-- Saját domain: **https://www.scialla.hu** (DotRoll DNS: `A @ 76.76.21.21`, `CNAME www cname.vercel-dns.com`; a `scialla.hu` 308-cal a www-re irányít). Élesítéskor: `noindex` törlése, Google Search Console
-  ellenőrzés és a sitemap beküldése.
+- Saját domain: **https://www.scialla.hu** (DotRoll DNS: `A @ 76.76.21.21`, `CNAME www cname.vercel-dns.com`; a `scialla.hu` 308-cal a www-re irányít; a régi `scalia-sable.vercel.app` is ide irányít).
+- **Google Search Console:** a `www.scialla.hu` (vagy `scialla.hu` domain-tulajdon) ellenőrzése
+  DNS TXT rekorddal a DotRoll domainkezelőjében, majd a `https://www.scialla.hu/sitemap.xml` beküldése.
 
 ---
 
